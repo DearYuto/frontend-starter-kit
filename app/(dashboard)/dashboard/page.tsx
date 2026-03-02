@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react'
 
+import { Badge } from '@/components/common'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const stats = [
@@ -131,10 +132,9 @@ export default function DashboardPage() {
 
                     {/* Trend Indicator */}
                     <div className="flex items-center gap-1.5">
-                      <div className="inline-flex items-center gap-0.5 rounded-md bg-primary/10 px-1.5 py-0.5 text-xs font-medium text-primary">
-                        <TrendingUp className="size-3" />
+                      <Badge icon={TrendingUp} variant="success" size="sm">
                         {stat.change}
-                      </div>
+                      </Badge>
                       <span className="text-xs text-muted-foreground">
                         vs 지난 달
                       </span>

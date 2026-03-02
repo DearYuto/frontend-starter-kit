@@ -4,11 +4,11 @@ import { useState } from 'react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
-import { Loader2, Lock, Mail } from 'lucide-react'
+import { Lock, Mail } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 
-import { Button } from '@/components/ui/button'
+import { IconInput, LoadingButton } from '@/components/common'
 import {
   Form,
   FormControl,
@@ -17,7 +17,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
 import { type LoginFormData, loginSchema } from '@/lib/validation'
 
 export function LoginForm() {
@@ -63,20 +62,13 @@ export function LoginForm() {
                 이메일
               </FormLabel>
               <FormControl>
-                <div className="group relative">
-                  {/* Icon */}
-                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
-                    <Mail className="size-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
-                  </div>
-
-                  {/* Input */}
-                  <Input
-                    type="email"
-                    placeholder="example@email.com"
-                    className="border border-border/60 bg-background/80 py-2.5 pl-10 backdrop-blur-sm transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:bg-background"
-                    {...field}
-                  />
-                </div>
+                <IconInput
+                  type="email"
+                  icon={Mail}
+                  placeholder="example@email.com"
+                  className="border border-border/60 bg-background/80 py-2.5 backdrop-blur-sm transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:bg-background"
+                  {...field}
+                />
               </FormControl>
               <FormMessage className="text-xs" />
             </FormItem>
@@ -93,20 +85,13 @@ export function LoginForm() {
                 비밀번호
               </FormLabel>
               <FormControl>
-                <div className="group relative">
-                  {/* Icon */}
-                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
-                    <Lock className="size-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
-                  </div>
-
-                  {/* Input */}
-                  <Input
-                    type="password"
-                    placeholder="••••••••"
-                    className="border border-border/60 bg-background/80 py-2.5 pl-10 backdrop-blur-sm transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:bg-background"
-                    {...field}
-                  />
-                </div>
+                <IconInput
+                  type="password"
+                  icon={Lock}
+                  placeholder="••••••••"
+                  className="border border-border/60 bg-background/80 py-2.5 backdrop-blur-sm transition-colors placeholder:text-muted-foreground/60 focus:border-primary focus:bg-background"
+                  {...field}
+                />
               </FormControl>
               <FormMessage className="text-xs" />
             </FormItem>
@@ -114,22 +99,14 @@ export function LoginForm() {
         />
 
         {/* Submit Button */}
-        <motion.div whileTap={{ scale: 0.98 }}>
-          <Button
-            type="submit"
-            disabled={isLoading}
-            className="w-full bg-primary py-2.5 text-sm font-medium shadow-md shadow-primary/20 transition-all hover:shadow-lg hover:shadow-primary/25 disabled:opacity-50"
-          >
-            {isLoading ? (
-              <>
-                <Loader2 className="mr-2 size-4 animate-spin" />
-                로그인 중...
-              </>
-            ) : (
-              '로그인'
-            )}
-          </Button>
-        </motion.div>
+        <LoadingButton
+          type="submit"
+          isLoading={isLoading}
+          loadingText="로그인 중..."
+          className="w-full bg-primary py-2.5 text-sm font-medium shadow-md shadow-primary/20 transition-all hover:shadow-lg hover:shadow-primary/25"
+        >
+          로그인
+        </LoadingButton>
 
         {/* Demo Hint */}
         <motion.div
