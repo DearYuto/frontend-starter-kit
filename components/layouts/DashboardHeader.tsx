@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
@@ -22,6 +24,16 @@ export function DashboardHeader() {
     <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-16 items-center gap-4 px-4">
         <SidebarTrigger />
+
+        {/* 홈 링크 */}
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-primary"
+        >
+          <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+            Starter Kit
+          </span>
+        </Link>
 
         <div className="flex-1" />
 

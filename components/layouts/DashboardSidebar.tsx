@@ -18,8 +18,13 @@ import {
 
 const menuItems = [
   {
-    title: '대시보드',
+    title: '홈',
     icon: Home,
+    href: '/',
+  },
+  {
+    title: '대시보드',
+    icon: BarChart3,
     href: '/dashboard',
   },
   {
@@ -29,7 +34,7 @@ const menuItems = [
   },
   {
     title: '분석',
-    icon: BarChart3,
+    icon: FileText,
     href: '/dashboard/analytics',
   },
   {
